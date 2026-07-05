@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "FerroSearch",
+    "description": "GraphQL collection for the FerroSearch hybrid BM25 + HNSW search engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" }
+  ],
+  "item": [
+    {
+      "name": "Health - Ready",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health/ready", "host": ["{{baseUrl}}"], "path": ["health", "ready"] }
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] }
+      }
+    },
+    {
+      "name": "GraphQL - Stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ stats { documents vectors lexical { termCount avgDocLen } } }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - Index Document",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($doc: DocumentInput!) { indexDocument(input: $doc) }\",\"variables\":{\"doc\":{\"externalId\":\"https://example.com/1\",\"title\":\"Rust search infrastructure\",\"body\":\"BM25 inverted index and HNSW vector search fused with reciprocal rank fusion.\",\"embedding\":[0.1,0.2,0.3,0.4]}}}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - Hybrid Search",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query($t: String!) { search(text: $t, mode: HYBRID, topK: 5) { candidatesScored elapsedMicros mode hits { externalId title snippet score lexicalScore vectorScore } } }\",\"variables\":{\"t\":\"rust vector index\"}}"
+        }
+      }
+    }
+  ]
+}

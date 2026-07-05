@@ -1,0 +1,21 @@
+[package]
+name = "ferrosearch-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FerroSearch GraphQL API: index mutations, hybrid search queries, and a live event subscription."
+
+[dependencies]
+ferrosearch-types = { workspace = true }
+ferrosearch-core = { workspace = true }
+ferrosearch-resilience = { workspace = true }
+async-graphql = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+ferrosearch-infra = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

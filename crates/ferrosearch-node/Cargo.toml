@@ -1,0 +1,42 @@
+[package]
+name = "ferrosearch-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FerroSearch composition root: wiring, GraphQL/HTTP server, telemetry, and CLI."
+default-run = "ferrosearch"
+
+[[bin]]
+name = "ferrosearch"
+path = "src/main.rs"
+
+[[bench]]
+name = "search_bench"
+harness = false
+
+[dependencies]
+ferrosearch-types = { workspace = true }
+ferrosearch-core = { workspace = true }
+ferrosearch-infra = { workspace = true }
+ferrosearch-resilience = { workspace = true }
+ferrosearch-api = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+clap = { workspace = true }
+config = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+tokio = { workspace = true, features = ["full"] }

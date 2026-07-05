@@ -1,0 +1,24 @@
+[package]
+name = "ferrosearch-infra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FerroSearch adapters: document store, BM25 inverted index, HNSW vector index, event bus."
+
+[dependencies]
+ferrosearch-types = { workspace = true }
+ferrosearch-core = { workspace = true }
+ferrosearch-resilience = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+tracing = { workspace = true }
+metrics = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
